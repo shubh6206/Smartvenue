@@ -1,4 +1,5 @@
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -6,6 +7,16 @@ from pydantic import BaseModel
 from logic import DecisionEngine
 
 app = FastAPI(title="SmartVenue AI")
+
+# --- ADD THIS SECURITY BLOCK ---
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"], # Allows all origins
+    allow_credentials=True,
+    allow_methods=["*"], # Allows all methods
+    allow_headers=["*"], # Allows all headers
+)
+# -------------------------------
 
 # Mount static files and templates
 app.mount("/static", StaticFiles(directory="static"), name="static")
