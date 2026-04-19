@@ -266,3 +266,25 @@ button:hover {
     fill: #38bdf8 !important;
     transition: fill 0.5s ease;
 }
+
+/* --- EMERGENCY PROTOCOL ANIMATIONS --- */
+@keyframes flashEmergency {
+    0% { box-shadow: 0 0 0px #ef4444; border-color: var(--glass-border); }
+    50% { box-shadow: 0 0 40px #ef4444 inset, 0 0 40px #ef4444; border-color: #ef4444; }
+    100% { box-shadow: 0 0 0px #ef4444; border-color: var(--glass-border); }
+}
+
+.emergency-mode {
+    animation: flashEmergency 1s infinite;
+}
+
+/* Overrides the default blue path to be a glowing red path */
+.emergency-route {
+    stroke: #ef4444 !important;
+    filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.9)) !important;
+}
+
+.poi-emergency {
+    fill: #ef4444 !important;
+    transition: fill 0.3s ease;
+}

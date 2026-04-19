@@ -1,5 +1,6 @@
 import random
-from data import STADIUM_DATA
+from datetime import datetime
+from data import STADIUM_DATA, ANALYTICS_DATA
 
 class DecisionEngine:
     """
@@ -47,12 +48,37 @@ class DecisionEngine:
             "provider": "Google Maps Matrix API (Simulated)"
         }
 
-    def process_query(self, query):
+    def process_query(self, query, current_location="South"):
         query = query.lower()
         
-        if "restroom" in query or "toilet" in query or "bathroom" in query:
+        # EMERGENCY PROTOCOL BYPASS
+        emergency_keywords = ["emergency", "medical", "fight", "lost child", "help", "doctor", "police"]
+        if any(word in query for word in emergency_keywords):
+            walk = self.estimate_walk_time_google(current_location, "First Aid Hub")
+            
+            # --- NEW: LOG TO THE ADMIN DASHBOARD ---
+            current_time = datetime.now().strftime("%I:%M %p") # e.g., "04:15 PM"
+            
+            # Insert the new alert at the top of the list (index 0)
+            if "recent_alerts" not in ANALYTICS_DATA:
+                ANALYTICS_DATA["recent_alerts"] = []
+            
+            ANALYTICS_DATA["recent_alerts"].insert(0, {
+                "time": current_time,
+                "msg": f"USER REPORT: '{query}' in {current_location.upper()} section.",
+                "type": "critical"
+            })
+            # ---------------------------------------
+
+            return {
+                "type": "emergency",
+                "message": "🚨 EMERGENCY PROTOCOL ACTIVATED 🚨\n\nSecurity and Medical teams have been dispatched to your location. If you are able to move, please proceed immediately to the Main First Aid Hub.",
+                "data": walk
+            }
+        
+        if "restroom" in query or "toilet" in query or "bathroom" in query or "line" in query:
             recommendation = self.get_optimal_restroom()
-            walk = self.estimate_walk_time_google("Current Section", "Nearest Restroom")
+            walk = self.estimate_walk_time_google(current_location, "Nearest Restroom")
             return {
                 "type": "route",
                 "message": f"{recommendation}\n\nNavigation active: {walk['time']} walk away.",
@@ -61,7 +87,7 @@ class DecisionEngine:
         
         if "food" in query or "hungry" in query or "eat" in query:
             recommendation = self.get_optimal_food()
-            walk = self.estimate_walk_time_google("Current Section", "Food Stall")
+            walk = self.estimate_walk_time_google(current_location, "Food Stall")
             return {
                 "type": "route",
                 "message": f"{recommendation}\n\nAI Route triggered: High traffic detected, shortcut via North Mezzanine suggested.",

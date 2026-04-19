@@ -21,3 +21,20 @@ STADIUM_DATA = {
     ],
     "walk_speed_mps": 1.4  # Meters per second (standard walking speed)
 }
+
+# Mock Analytics Data for the Operator Dashboard
+ANALYTICS_DATA = {
+    "top_queries": {
+        "North": {"hot_dogs": 500, "restrooms": 320, "exits": 150},
+        "South": {"pizza": 410, "restrooms": 280, "medical": 12},
+        "East": {"merchandise": 300, "restrooms": 210, "drinks": 180},
+        "West": {"hot_dogs": 450, "restrooms": 400, "security": 45}
+    },
+    "active_alerts": [
+        {"id": 1, "severity": "high", "message": "High restroom congestion in South section"},
+        {"id": 2, "severity": "medium", "message": "Food stall 'Hot Dog Haven' running low on supplies in West section"},
+        {"id": 3, "severity": "low", "message": "Unusual volume of medical queries in South section"}
+    ],
+    "recent_alerts": [],
+    "total_active_users": 15420
+}

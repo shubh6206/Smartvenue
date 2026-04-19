@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartVenue AI - Operator Dashboard</title>
+    <!-- Use Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Main Style (using custom admin CSS) -->
+    <link rel="stylesheet" href="/static/css/admin.css">
+    <!-- Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>⚡ SmartVenue <span class="highlight">B2B</span></h2>
+                <p>Operator Dashboard</p>
+            </div>
+            <ul class="nav-menu">
+                <li class="menu-item active" id="nav-overview" onclick="switchTab('overview')">📊 Live Overview</li>
+                <li class="menu-item" id="nav-ticketing" onclick="switchTab('ticketing')">🎟️ Ticketing</li>
+                <li class="menu-item" id="nav-concessions" onclick="switchTab('concessions')">🍔 Concessions</li>
+                <li class="menu-item" id="nav-security" onclick="switchTab('security')">🚨 Security</li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div id="pane-overview" class="tab-pane">
+                <header class="top-nav">
+                <div class="header-title">
+                    <h1>Real-Time Operations</h1>
+                    <p class="subtitle">Live insights from AI Assistant</p>
+                </div>
+                <div class="status-indicator">
+                    <span class="dot pulse"></span>
+                    <span id="active-users-count">Loading users...</span> Active Users
+                </div>
+            </header>
+
+            <div class="bento-grid">
+                <!-- Alerts Card -->
+                <section class="card alerts-card">
+                    <h3>Active Alerts</h3>
+                    <div id="alerts-container" class="alerts-list">
+                        <!-- Filled by JS -->
+                    </div>
+                </section>
+
+                <!-- Chart Card 1 -->
+                <section class="card chart-card-large">
+                    <h3>Top Fan Queries by Section</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="queriesChart"></canvas>
+                    </div>
+                </section>
+                
+                <!-- Breakdown Stats -->
+                <section class="card stats-card">
+                    <h3>Concession Demand</h3>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-label">Hot Dogs (North)</span>
+                            <span class="stat-value text-red">500</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Pizza (South)</span>
+                            <span class="stat-value">410</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Merch (East)</span>
+                            <span class="stat-value">300</span>
+                        </div>
+                    </div>
+                </section>
+                </section>
+            </div>
+            </div>
+
+    <div id="pane-ticketing" class="tab-pane hidden">
+        
+        <div class="top-nav" style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+            <div class="header-title">
+                <h1 style="margin: 0; color: white;">Ticketing & Gate Flow</h1>
+            </div>
+            <button style="padding: 8px 16px; font-size: 0.8rem; background: var(--accent-blue); border: none; border-radius: 8px; color: #000; font-weight: bold; cursor: pointer;">Download Entry Manifest</button>
+        </div>
+
+        <div class="bento-grid" style="margin-top: 20px;">
+            
+            <div class="card" style="display: flex; flex-direction: column; gap: 10px;">
+                <h3 style="margin-bottom: 0;">Total Attendance</h3>
+                <div class="big-number" style="font-size: 2.5rem; font-weight: bold; color: white;">42,150</div>
+                <div style="color: var(--text-secondary); font-size: 0.9rem;">of 50,000 capacity (84%)</div>
+                <div style="margin-top: 15px; width: 100%; background: rgba(0,0,0,0.2); height: 6px; border-radius: 3px; border: 1px solid var(--border-color);">
+                    <div style="width: 84%; background: var(--accent-blue); height: 100%; border-radius: 3px; box-shadow: 0 0 8px var(--accent-blue);"></div>
+                </div>
+            </div>
+
+            <div class="card" style="display: flex; flex-direction: column; gap: 10px;">
+                <h3 style="margin-bottom: 0;">Avg Gate Wait Time</h3>
+                <div class="big-number" style="font-size: 2.5rem; font-weight: bold; color: #10b981;">4.5m</div>
+                <div style="color: #10b981; font-size: 0.9rem;">▼ -1.2m vs last event</div>
+            </div>
+
+            <div class="card alert-item alert-medium" style="display: flex; flex-direction: column; gap: 15px;">
+                <h3 style="margin-bottom: 0;">Scanner Alerts</h3>
+                <div class="data-row" style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; border-left: 4px solid #ef4444;">
+                    <span style="font-size: 0.9rem; color: var(--text-secondary);">East Gate (Turnstile 4)</span>
+                    <span style="color: #ef4444; font-weight: bold; font-size: 0.95rem;">Offline</span>
+                </div>
+                <div class="data-row" style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; border-left: 4px solid #f59e0b;">
+                    <span style="font-size: 0.9rem; color: var(--text-secondary);">North Gate</span>
+                    <span style="color: #f59e0b; font-weight: bold; font-size: 0.95rem;">Heavy Volume</span>
+                </div>
+            </div>
+
+            <div class="card" style="grid-column: span 3;">
+                <h3>Live Gate Throughput (Scans per minute)</h3>
+                
+                <div class="data-row" style="display: flex; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border-color);">
+                    <div style="flex: 1;">
+                        <span style="font-weight: bold; font-size: 1.1rem; color: var(--text-primary);">North Gate (Main)</span>
+                        <span style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">12 Active Scanners</span>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <span style="font-size: 1.5rem; color: var(--accent-blue); font-weight: bold;">145</span>
+                        <span style="font-size: 0.8rem; color: var(--text-secondary);"> scans/min</span>
+                    </div>
+                    <div style="flex: 1; text-align: right;">
+                        <span style="padding: 6px 12px; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid #f59e0b; border-radius: 12px; font-size: 0.85rem;">Congested (10m wait)</span>
+                    </div>
+                </div>
+
+                <div class="data-row" style="display: flex; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border-color);">
+                    <div style="flex: 1;">
+                        <span style="font-weight: bold; font-size: 1.1rem; color: var(--text-primary);">East Gate</span>
+                        <span style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">8 Active Scanners</span>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <span style="font-size: 1.5rem; color: #10b981; font-weight: bold;">82</span>
+                        <span style="font-size: 0.8rem; color: var(--text-secondary);"> scans/min</span>
+                    </div>
+                    <div style="flex: 1; text-align: right;">
+                        <span style="padding: 6px 12px; background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid #10b981; border-radius: 12px; font-size: 0.85rem;">Optimal Flow</span>
+                    </div>
+                </div>
+
+                <div class="data-row" style="display: flex; align-items: center; padding: 15px 0; border-bottom: none;">
+                    <div style="flex: 1;">
+                        <span style="font-weight: bold; font-size: 1.1rem; color: var(--text-primary);">VIP Entrance (South)</span>
+                        <span style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">4 Active Scanners</span>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <span style="font-size: 1.5rem; color: #10b981; font-weight: bold;">18</span>
+                        <span style="font-size: 0.8rem; color: var(--text-secondary);"> scans/min</span>
+                    </div>
+                    <div style="flex: 1; text-align: right;">
+                        <span style="padding: 6px 12px; background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid #10b981; border-radius: 12px; font-size: 0.85rem;">Optimal Flow</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="pane-concessions" class="tab-pane hidden">
+        
+        <div class="top-nav" style="margin-bottom: 1rem;">
+            <div class="header-title">
+                <h1>Concessions & Inventory</h1>
+            </div>
+            <button style="padding: 8px 16px; font-size: 0.8rem; background: transparent; border: 1px solid var(--accent-blue); color: var(--accent-blue); cursor: pointer; border-radius: 8px;">+ Add Vendor</button>
+        </div>
+
+        <div class="bento-grid" style="margin-top: 20px;">
+            
+            <div class="card alert-item alert-medium" style="grid-column: span 1; display: flex; flex-direction: column; gap: 15px;">
+                <h3 style="margin-bottom: 0;">Inventory Alerts</h3>
+                <div class="data-row" style="display: flex; flex-direction: column; gap: 5px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; border-left: 4px solid #f59e0b;">
+                    <span style="font-size: 0.9rem; color: var(--text-secondary);">Hot Dog Buns (West Stand)</span>
+                    <span style="color: #f59e0b; font-weight: bold; font-size: 0.95rem;">Critical: 5% Left</span>
+                </div>
+                <div class="data-row" style="display: flex; flex-direction: column; gap: 5px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; border-left: 4px solid #f59e0b;">
+                    <span style="font-size: 0.9rem; color: var(--text-secondary);">Ice / Beverages (North Stand)</span>
+                    <span style="color: #f59e0b; font-weight: bold; font-size: 0.95rem;">Warning: 12% Left</span>
+                </div>
+            </div>
+
+            <div class="card" style="grid-column: span 2; display: flex; flex-direction: column; justify-content: center; gap: 20px;">
+                 <h3 style="margin-bottom: 0;">Operations Metrics</h3>
+                 <div style="display: flex; gap: 20px; flex: 1;">
+                     <div class="data-row" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(0,0,0,0.2); border-radius: 12px;">
+                        <span style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 5px;">Total Orders (Last Hr)</span>
+                        <span style="font-weight: bold; color: var(--accent-blue); font-size: 2rem;">1,432</span>
+                     </div>
+                     <div class="data-row" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(0,0,0,0.2); border-radius: 12px;">
+                        <span style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 5px;">Avg Wait Time</span>
+                        <span style="font-weight: bold; color: #10b981; font-size: 2rem;">4.2 mins</span>
+                     </div>
+                 </div>
+            </div>
+
+            <div class="card" style="grid-column: span 3;">
+                <h3>Live Vendor Capacity & Queues</h3>
+
+                <div style="margin-bottom: 25px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem;">
+                        <span style="color: var(--text-primary);">🌭 Hot Dog Haven (Section 115)</span>
+                        <span style="color: #ef4444; font-weight: bold;">95% Capacity — 20m wait</span>
+                    </div>
+                    <div style="width: 100%; background: rgba(0,0,0,0.2); border-radius: 6px; height: 12px; border: 1px solid var(--border-color);">
+                        <div style="width: 95%; background: linear-gradient(90deg, #ef4444, #b91c1c); height: 100%; border-radius: 6px;"></div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 25px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem;">
+                        <span style="color: var(--text-primary);">🍕 Stadium Pizza (Section 105)</span>
+                        <span style="color: #f59e0b; font-weight: bold;">70% Capacity — 8m wait</span>
+                    </div>
+                    <div style="width: 100%; background: rgba(0,0,0,0.2); border-radius: 6px; height: 12px; border: 1px solid var(--border-color);">
+                        <div style="width: 70%; background: linear-gradient(90deg, #f59e0b, #d97706); height: 100%; border-radius: 6px;"></div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 10px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem;">
+                        <span style="color: var(--text-primary);">🥨 Classic Burgers (Section 102)</span>
+                        <span style="color: #10b981; font-weight: bold;">30% Capacity — 2m wait</span>
+                    </div>
+                    <div style="width: 100%; background: rgba(0,0,0,0.2); border-radius: 6px; height: 12px; border: 1px solid var(--border-color);">
+                        <div style="width: 30%; background: linear-gradient(90deg, #10b981, #059669); height: 100%; border-radius: 6px;"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+            <div id="pane-security" class="tab-pane hidden">
+                <header class="top-nav">
+                    <div class="header-title">
+                        <h1>Security & Medical Dispatch</h1>
+                    </div>
+                </header>
+                <div id="security-logs" style="display: flex; flex-direction: column; gap: 10px;">
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

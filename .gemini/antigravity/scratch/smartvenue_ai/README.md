@@ -1,22 +1,74 @@
-# SmartVenue AI: Autonomous Event Concierge
+# SmartVenue AI ⚡
 
-## 1. Chosen Vertical
-**Smart, Dynamic Assistant** - Tailored for Large-Scale Event & Venue Management.
+**[Live Demo on Render](https://smartvenue-ai.onrender.com)**
 
-## 2. Approach and Logic
-SmartVenue AI aims to eliminate the friction of attending large sporting events by dynamically routing users away from stadium bottlenecks. 
-* **Backend (FastAPI):** A lightweight, high-performance Python server acts as the decision engine. It parses user intent and queries simulated real-time stadium telemetry (wait times, crowd density).
-* **Frontend (Vanilla JS/CSS/HTML):** A responsive, glassmorphism-styled dashboard. It utilizes a dynamic SVG mapping system that draws real-time GPS-style routes without relying on heavy external mapping libraries, keeping the application lightning fast and lightweight.
+SmartVenue AI is a next-generation stadium concierge platform designed to bridge the gap between the fan experience in the seat and the manager's oversight in the control room. Built for the Hackathon, this lightweight, high-performance web application delivers dynamic routing, live vendor metrics, and critical emergency dispatching without bloated mobile apps.
 
-## 3. How the Solution Works
-1.  **Contextual Query:** The user asks the AI Concierge a natural language question (e.g., "Where is the shortest restroom line?").
-2.  **Decision Engine:** The `logic.py` module ranks available amenities based on simulated real-time wait times and crowd density, selecting the optimal destination.
-3.  **Dynamic Routing:** The frontend parses the AI's response and dynamically animates an SVG path (`stroke-dashoffset`) from the user's current location to the optimal destination.
+## 📸 Platform Previews
 
-## 4. Assumptions Made
-* The venue is equipped with crowd-density sensors (or uses ticket telemetry) to generate the real-time data simulated in `data.py`.
-* The user's starting location is known (hardcoded to the South section for this MVP).
+### The Operator Dashboard (B2B)
+A high-tech entry management and logistics tracker for stadium operators. Features predictive gate throughput, live vendor capacities, and actionable scanner alerts.
+![Admin Dashboard](docs/admin_dashboard.png)
 
-## 5. Google Services Integration
-* **Google Maps Distance Matrix API (Simulated):** The core routing logic in `logic.py` incorporates a module (`estimate_walk_time_google`) designed to hook into the Google Maps API. It calculates baseline walk times and applies a dynamic "crowd penalty" multiplier to simulate real-time foot traffic data.
-* **Google Antigravity:** Served as the primary AI coding assistant used to architect the FastAPI structure, generate the dynamic SVG map, and refine the Glassmorphism CSS.
+### The Fan Concierge (B2C)
+A context-aware AI assistant that guides fans to the shortest food lines, optimal restrooms, and triggers emergency protocols—all visualized on a dynamic stadium map.
+![Fan Map](docs/fan_map.png)
+
+### Unified Access
+A premium, dark-mode landing page serving as the integrated hub for both consumer and operator experiences.
+![Landing Page](docs/landing_page.png)
+
+---
+
+## 🚀 Key Features
+
+### For the Fans:
+*   **Context-Aware Chat**: Remembers exactly where you are sitting (North, South, East, West) to give tailored advice.
+*   **Field-Aware Routing**: Smart pathfinding that ensures routes stay on pedestrian concourses and avoid restricted areas like the playing field.
+*   **Emergency Protocol**: Instantly dispatch medical or security teams with a simple chat message.
+
+### For the Operators:
+*   **Live Telemetry**: Monitor the total active users, top queries by section, and overall stadium sentiment in real-time.
+*   **Concessions & Inventory**: Track live vendor capacity (e.g., "Hot Dog Haven operating at 95% capacity") to prevent critical stockouts.
+*   **Ticketing & Gate Flow**: Visualize scans per minute to identify and resolve gate congestion before crowd crushes occur.
+
+---
+
+## 🛠️ Technology Stack & Architecture
+
+*   **Backend**: Python, FastAPI, Uvicorn (High-performance async server).
+*   **Frontend**: HTML5, CSS3 (Vanilla + Custom Dark Theme), JavaScript (SPA architecture).
+*   **Analytics Visualization**: Chart.js for real-time B2B telemetry graphs.
+
+### 🧠 Google Services Integration (Hackathon Callout)
+
+*   **AI Architecture**: We utilized **Google Antigravity** to architect and build this solution rapidly. Its advanced agentic coding capabilities were essential in designing the Single Page Application (SPA) dashboard, the field-aware routing algorithms, and the seamless integration between the Python backend and the frontend interface.
+*   **Routing Logic**: We engineered a custom routing system that **simulates the Google Maps Distance Matrix API**. This allows the AI to calculate real-time walk times based on dynamic crowd density, traffic data, and precise stadium section coordinates, ensuring fans get the safest and fastest routes.
+
+---
+
+## 💻 Running Locally
+
+To run the SmartVenue AI prototype on your local machine:
+
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/shubh6206/smartvenue-ai.git
+    cd smartvenue-ai
+    ```
+
+2.  **Install the dependencies:**
+    *(FastAPI and Uvicorn are required)*
+    ```bash
+    pip install fastapi uvicorn
+    ```
+
+3.  **Start the server:**
+    ```bash
+    uvicorn main:app --reload
+    ```
+
+4.  **Explore the app:**
+    *   **Landing Hub:** `http://localhost:8000/`
+    *   **Fan Concierge:** `http://localhost:8000/chat`
+    *   **Operator Dashboard:** `http://localhost:8000/admin`

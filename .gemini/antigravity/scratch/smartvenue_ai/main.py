@@ -15,19 +15,35 @@ engine = DecisionEngine()
 
 class ChatRequest(BaseModel):
     message: str
+    location: str = "South" # Added memory payload
+
+from data import ANALYTICS_DATA
 
 @app.get("/", response_class=HTMLResponse)
 async def read_root(request: Request):
-    return templates.TemplateResponse(request=request, name="index.html")
+    return templates.TemplateResponse(request=request, name="landing.html")
+
+@app.get("/chat", response_class=HTMLResponse)
+async def read_chat(request: Request):
+    return templates.TemplateResponse(request=request, name="chat.html")
+
+@app.get("/admin", response_class=HTMLResponse)
+async def read_admin(request: Request):
+    return templates.TemplateResponse(request=request, name="admin.html")
 
 @app.post("/api/chat")
 async def chat_endpoint(payload: ChatRequest):
-    response = engine.process_query(payload.message)
+    response = engine.process_query(payload.message, payload.location)
     return response
+
+@app.get("/api/analytics")
+async def get_analytics():
+    return ANALYTICS_DATA
 
 @app.get("/api/health")
 async def health_check():
     return {"status": "online", "engine": "SmartVenue AI Decision Engine v1.0"}
+
 
 if __name__ == "__main__":
     import uvicorn
