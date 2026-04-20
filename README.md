@@ -60,7 +60,7 @@ To run the SmartVenue AI prototype on your local machine:
 2.  **Install the dependencies:**
     *(FastAPI and Uvicorn are required)*
     ```bash
-    pip install fastapi uvicorn
+    pip install -r requirements.txt
     ```
 
 3.  **Start the server:**
@@ -69,6 +69,6 @@ To run the SmartVenue AI prototype on your local machine:
     ```
 
 4.  **Explore the app:**
-    *   **Landing Hub:** `http://localhost:8000/`
+    *   **Landing Hub:** `(https://smartvenue-4b3v.onrender.com)`
     *   **Fan Concierge:** `http://localhost:8000/chat`
     *   **Operator Dashboard:** `http://localhost:8000/admin`
